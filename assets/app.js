@@ -392,6 +392,9 @@
     $$('.room').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-room') === roomId);
     });
+    if (typeof roomPanel.scrollIntoView === 'function') {
+      try { roomPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) { /* noop */ }
+    }
   }
 
   $$('[data-room]').forEach(function (btn) {
