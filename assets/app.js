@@ -1166,7 +1166,8 @@
       body.appendChild(text);
       var meta = document.createElement('p');
       meta.className = 'memo-meta';
-      meta.textContent = (memo.pinned ? '📌 고정 · ' : '') + new Date(memo.createdAt).getMonth() + 1 + '월 ' + new Date(memo.createdAt).getDate() + '일';
+      var created = new Date(memo.createdAt);
+      meta.textContent = (memo.pinned ? '📌 고정 · ' : '') + (created.getMonth() + 1) + '월 ' + created.getDate() + '일';
       body.appendChild(meta);
       li.appendChild(body);
 
