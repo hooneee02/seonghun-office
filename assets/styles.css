@@ -839,6 +839,50 @@ button.char-badge:focus-visible { outline-offset: 3px; border-radius: 20px; }
 .send-btn:hover { transform: translateY(-1px); box-shadow: 0 9px 18px rgba(176, 103, 47, .32); }
 .send-btn:active { transform: translateY(0) scale(.97); }
 
+/* ---------- handoff (copy + open app) ---------- */
+.handoff {
+  margin-top: 12px;
+  padding: 12px;
+  background: linear-gradient(160deg, #FFF9EF, #FDF0DE);
+  border: 1px solid #F0D9B9;
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.primary-btn.wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  border-radius: 12px;
+}
+
+.handoff-target {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.handoff-target b { color: var(--brown-deep); font-weight: 800; }
+
+.handoff-hint {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 4px;
+}
+.handoff-hint.is-warn { color: #A4501D; font-weight: 700; }
+
 /* ---------- notes ---------- */
 .note {
   font-size: 11.5px;

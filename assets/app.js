@@ -508,6 +508,7 @@
       list.forEach(function (msg) { chatLog.appendChild(messageNode(msg)); });
     }
     chatLog.scrollTop = chatLog.scrollHeight;
+    if (typeof updateHandoff === 'function') { updateHandoff(); }
   }
 
   function setChatHead() {
@@ -754,6 +755,7 @@
       sendMessage(msgInput.value);
       msgInput.value = '';
       msgInput.focus();
+      updateHandoff();
     });
   }
 
@@ -786,6 +788,112 @@
       renderChat();
       toast('대화를 비웠어요');
     });
+  }
+
+  /* --- copy instruction + open pickle app --- */
+  var handoffBtn = $('#copy-instruction');
+  var handoffTarget = $('#handoff-target');
+  var handoffHint = $('.handoff-hint');
+
+  function lastUserInstruction() {
+    var list = state.messages[state.currentRoom] || [];
+    for (var i = list.length - 1; i >= 0; i -= 1) {
+      if (list[i] && list[i].who === 'user' && typeof list[i].text === 'string' && list[i].text.trim()) {
+        return list[i].text.trim();
+      }
+    }
+    return '';
+  }
+
+  function instructionToCopy() {
+    var typed = msgInput ? msgInput.value.trim() : '';
+    return typed || lastUserInstruction();
+  }
+
+  function updateHandoff() {
+    if (!handoffTarget) { return; }
+    var typed = msgInput ? msgInput.value.trim() : '';
+    var last = lastUserInstruction();
+    var text = typed || last;
+    if (!text) {
+      handoffTarget.textContent = '복사할 지시가 아직 없어요. 먼저 지시를 입력해 주세요.';
+      handoffTarget.removeAttribute('title');
+      return;
+    }
+    var source = typed ? '입력창' : '마지막 지시';
+    handoffTarget.textContent = source + ' · ' + text;
+    handoffTarget.setAttribute('title', text);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', 'readonly');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function openPickleApp() {
+    var ua = navigator.userAgent || '';
+    var isPhone = /Android|iPhone|iPad|iPod/i.test(ua);
+    if (!isPhone) {
+      if (handoffHint) {
+        handoffHint.textContent = 'PC에서는 피클 앱을 직접 열어 붙여넣어 주세요.';
+      }
+      return;
+    }
+    setTimeout(function () {
+      try { window.location.href = 'pickle://'; } catch (err) { /* 앱이 없으면 안내 유지 */ }
+    }, 700);
+  }
+
+  if (handoffBtn) {
+    handoffBtn.addEventListener('click', function () {
+      var text = instructionToCopy();
+      if (!text) {
+        toast('복사할 지시가 없어요. 먼저 지시를 입력해 주세요.');
+        if (msgInput) { msgInput.focus(); }
+        return;
+      }
+      copyText(text).then(function (ok) {
+        if (!ok) {
+          toast('복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+          return;
+        }
+        toast('복사됐어요! 피클 앱에 붙여넣으세요');
+        if (handoffHint) {
+          handoffHint.classList.remove('is-warn');
+          handoffHint.textContent = '앱이 자동으로 안 열리면 폰에서 피클 앱을 열어 붙여넣어 주세요.';
+        }
+        openPickleApp();
+      });
+    });
+  }
+
+  if (msgInput) {
+    msgInput.addEventListener('input', updateHandoff);
   }
 
   /* --- app hint --- */
