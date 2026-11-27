@@ -2,6 +2,10 @@
 
 성훈 님을 위한 커스텀 비서실 대시보드입니다. 빌드 없이 열리는 정적 사이트예요.
 
+- 배포 주소: https://hooneee02.github.io/seonghun-office/
+- 저장소: https://github.com/hooneee02/seonghun-office (public, `main` 브랜치 루트에서 GitHub Pages 배포)
+- 검색엔진 노출 방지: `<meta name="robots" content="noindex, nofollow">` + `robots.txt`
+
 ## 구성
 
 ```
