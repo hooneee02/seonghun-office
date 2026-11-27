@@ -609,6 +609,7 @@ button.char-badge:focus-visible { outline-offset: 3px; border-radius: 20px; }
   color: var(--ink-soft);
 }
 .chat-live b { color: var(--ink); font-size: 12.5px; }
+.chat-meta { font-style: normal; }
 .link-btn {
   border: 0;
   background: none;
@@ -756,7 +757,7 @@ button.char-badge:focus-visible { outline-offset: 3px; border-radius: 20px; }
 .sender-row {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 .sender-label, .mention-label {
@@ -766,8 +767,8 @@ button.char-badge:focus-visible { outline-offset: 3px; border-radius: 20px; }
   letter-spacing: .2px;
 }
 .sender {
-  padding: 5px 9px;
-  font-size: 11.5px;
+  padding: 5px 8px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--ink-soft);
   background: #FBF4E9;
