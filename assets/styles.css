@@ -866,10 +866,11 @@ button.char-badge:focus-visible { outline-offset: 3px; border-radius: 20px; }
   color: var(--ink-soft);
   text-align: center;
   line-height: 1.5;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   padding: 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .handoff-target b { color: var(--brown-deep); font-weight: 800; }
 
